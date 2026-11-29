@@ -1,4 +1,4 @@
-Contact: https://tokobungamurahmalang.com/kontak/
+Contact: https://floragate.web.id/kontak/
 Expires: 2027-12-31T23:59:59Z
 Preferred-Languages: id, en
-Canonical: https://tokobungamurahmalang.com/.well-known/security.txt
+Canonical: https://floragate.web.id/.well-known/security.txt
