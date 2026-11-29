@@ -1,4 +1,4 @@
-export const SITE_DOMAIN = "https://tokobungamurahmalang.web.id";
+export const SITE_DOMAIN = "https://floragate.web.id";
 export const WHATSAPP_NUMBER = "628158842097"; // Nomor WhatsApp untuk wa.me, diawali kode negara tanpa + atau 0
 export const WHATSAPP_LABEL = "08158842097"; // Tampilan nomor WhatsApp di website
 export const INSTAGRAM_USERNAME = "floragate.florist"; // Username instagram tanpa @

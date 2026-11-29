@@ -169,3 +169,5 @@ Jika Anda ingin mendeploy langsung ke GitHub Pages bawaan repositori:
 ---
 
 *Selamat mengelola katalog florist Floragate Anda! Jika ada kendala, silakan periksa log console terminal.*
+
+# floragate-web
