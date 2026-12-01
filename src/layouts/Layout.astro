@@ -91,6 +91,14 @@ const finalSchema = schema || defaultSchema;
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
+    <!-- Event snippet for Tayangan halaman conversion page -->
+    <script is:inline>
+      gtag('event', 'conversion', {
+          'send_to': 'AW-18606491437/It0jCOPQjsMdEK2OoqhF',
+          'value': 1.0,
+          'currency': 'IDR'
+      });
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <slot name="head" />
