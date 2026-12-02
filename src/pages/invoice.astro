@@ -309,7 +309,7 @@ const catalogItems = PRODUCTS.map((p) => ({
             <div class="space-y-3">
               <p class="text-[11px] font-bold uppercase tracking-widest text-primary">Billed To (Pemesan)</p>
               <input id="f-client-name" type="text" placeholder="Nama pemesan / perusahaan" class="inv-input" />
-              <input id="f-client-contact" type="text" placeholder="No. WhatsApp / Email pemesan" class="inv-input" />
+              <input id="f-client-contact" type="text" placeholder="No. WhatsApp / Email (untuk soft file Invoice & Kwitansi)" class="inv-input" />
               <input id="f-client-address" type="text" placeholder="Alamat pemesan / kota" class="inv-input" />
             </div>
 
@@ -612,6 +612,23 @@ const catalogItems = PRODUCTS.map((p) => ({
                 </div>
               </div>
 
+              <div class="rounded-xl border border-soft-cream/80 bg-clean-ivory/40 p-3 space-y-2.5">
+                <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
+                  <div>
+                    <span class="block text-xs font-bold text-primary-dark">Ongkir Pengiriman Dokumen Fisik</span>
+                    <span class="block text-[10px] text-slate-500">Biaya kirim kwitansi/invoice fisik (ditanggung pembeli di luar produk)</span>
+                  </div>
+                  <input id="k-doc-shipping-toggle" type="checkbox" class="h-4 w-4 rounded border-soft-cream text-primary cursor-pointer shrink-0" />
+                </label>
+
+                <div id="k-doc-shipping-wrap" class="hidden pt-2 border-t border-soft-cream/60">
+                  <label for="k-doc-shipping-fee" class="block text-[10px] font-bold uppercase tracking-wider text-secondary-dark mb-1">
+                    Biaya Ongkir Dokumen Fisik (Rp)
+                  </label>
+                  <input id="k-doc-shipping-fee" type="number" min="0" step="1000" value="0" placeholder="Contoh: 15000" class="inv-input bg-white" />
+                </div>
+              </div>
+
               <div class="pt-2 border-t border-soft-cream/60">
                 <label class="inline-flex items-center gap-2 text-xs font-bold text-primary-dark cursor-pointer select-none">
                   <input id="k-show-stamp" type="checkbox" checked class="h-4 w-4 rounded text-primary cursor-pointer" />
@@ -692,6 +709,7 @@ const catalogItems = PRODUCTS.map((p) => ({
                       <p class="mt-2 text-[11.5px] text-[#4A5248] leading-snug">
                         Website: floragate.web.id<br />
                         WhatsApp: 08158842097<br />
+                        NIB: 0212260157666<br />
                         Location: Malang, Indonesia
                       </p>
                     </div>
@@ -869,7 +887,7 @@ const catalogItems = PRODUCTS.map((p) => ({
                 </div>
 
                 <div class="border-t border-[#D9CEB8] pt-3 flex items-center justify-between text-[11px] text-[#6A7168]">
-                  <span>FLORAGATE — floragate.web.id &bull; WA: 08158842097 &bull; Malang, Indonesia</span>
+                  <span>FLORAGATE &bull; NIB: 0212260157666 &bull; WA: 08158842097 &bull; Malang, Indonesia</span>
                   <span>Page 1 of 1</span>
                 </div>
               </footer>
@@ -904,6 +922,7 @@ const catalogItems = PRODUCTS.map((p) => ({
                         </p>
                         <p class="mt-1.5 text-[10.5px] text-[#4A5248] leading-snug">
                           Website: floragate.web.id<br />
+                          NIB: 0212260157666<br />
                           Location: Kab. Malang, Indonesia
                         </p>
                       </div>
@@ -974,6 +993,9 @@ const catalogItems = PRODUCTS.map((p) => ({
                       </p>
                       <p id="pv-k-amount" class="mt-1 font-serif font-bold text-[22px] text-[#1F271E] tracking-tight">
                         Rp 0
+                      </p>
+                      <p id="pv-k-doc-shipping-note" class="hidden mt-1 text-[10px] font-medium text-[#5B6359]">
+                        *Sudah termasuk ongkir dokumen fisik: Rp 0
                       </p>
                     </div>
 
@@ -2854,8 +2876,12 @@ const catalogItems = PRODUCTS.map((p) => ({
     const kAmount = document.getElementById('k-amount') as HTMLInputElement;
     const kTerbilang = document.getElementById('k-terbilang') as HTMLInputElement;
     const kPaymentFor = document.getElementById('k-payment-for') as HTMLTextAreaElement;
+    const kDocShippingToggle = document.getElementById('k-doc-shipping-toggle') as HTMLInputElement;
+    const kDocShippingFee = document.getElementById('k-doc-shipping-fee') as HTMLInputElement;
+    const kDocShippingWrap = document.getElementById('k-doc-shipping-wrap');
     const kShowStamp = document.getElementById('k-show-stamp') as HTMLInputElement;
     let kPaymentMethod = 'Transfer Bank';
+    let kBaseAmount = 0;
 
     function updateKwitansiMethodUI() {
       document.querySelectorAll('.k-method-btn').forEach((btn) => {
@@ -2876,8 +2902,18 @@ const catalogItems = PRODUCTS.map((p) => ({
       if (kDate) kDate.value = fIssueDate.value || todayISO;
       if (kReceivedFrom) kReceivedFrom.value = fClientName.value.trim();
 
-      const { grandTotal, dpAmount } = getTotals();
-      const nominal = status === 'dp' && dpAmount > 0 ? dpAmount : grandTotal;
+      const { grandTotal, dpAmount, physicalInvoiceShipping } = getTotals();
+      const hasDocShipping = Boolean(fInvoiceShippingToggle?.checked && physicalInvoiceShipping > 0);
+      if (kDocShippingToggle) kDocShippingToggle.checked = hasDocShipping;
+      if (kDocShippingFee) kDocShippingFee.value = String(hasDocShipping ? physicalInvoiceShipping : 0);
+      kDocShippingWrap?.classList.toggle('hidden', !hasDocShipping);
+
+      // Base amount excludes physical doc shipping if already included in grandTotal so toggle doesn't double count
+      const baseGrand = Math.max(0, grandTotal - physicalInvoiceShipping);
+      kBaseAmount = status === 'dp' && dpAmount > 0 ? dpAmount : baseGrand;
+      const docFee = hasDocShipping ? physicalInvoiceShipping : 0;
+      const nominal = kBaseAmount + docFee;
+
       if (kAmount) kAmount.value = String(nominal);
       if (kTerbilang) kTerbilang.value = terbilangRupiah(nominal);
 
@@ -2907,6 +2943,13 @@ const catalogItems = PRODUCTS.map((p) => ({
       setK('pv-k-terbilang', kTerbilang?.value || '', 'Nol Rupiah');
       setK('pv-k-payment-for', kPaymentFor?.value || '', '[Keterangan Pembayaran]');
       setK('pv-k-amount', formatRupiah(Number(kAmount?.value) || 0));
+
+      const docShipNote = document.getElementById('pv-k-doc-shipping-note');
+      const docFee = kDocShippingToggle?.checked ? Math.max(0, Number(kDocShippingFee?.value) || 0) : 0;
+      if (docShipNote) {
+        docShipNote.classList.toggle('hidden', !kDocShippingToggle?.checked || docFee <= 0);
+        docShipNote.textContent = `*Sudah termasuk ongkir dokumen fisik: ${formatRupiah(docFee)}`;
+      }
 
       const dateFormatted = kDate?.value
         ? new Date(`${kDate.value}T00:00:00`).toLocaleDateString('id-ID', {
@@ -2974,8 +3017,26 @@ const catalogItems = PRODUCTS.map((p) => ({
       });
     });
 
+    function recalcKwitansiAmountFromDocShipping() {
+      const docFee = kDocShippingToggle?.checked ? Math.max(0, Number(kDocShippingFee?.value) || 0) : 0;
+      const total = kBaseAmount + docFee;
+      if (kAmount) kAmount.value = String(total);
+      if (kTerbilang) kTerbilang.value = terbilangRupiah(total);
+      renderKwitansiPreview();
+    }
+
+    kDocShippingToggle?.addEventListener('change', () => {
+      kDocShippingWrap?.classList.toggle('hidden', !kDocShippingToggle.checked);
+      recalcKwitansiAmountFromDocShipping();
+    });
+
+    kDocShippingFee?.addEventListener('input', recalcKwitansiAmountFromDocShipping);
+
     kAmount?.addEventListener('input', () => {
-      if (kTerbilang) kTerbilang.value = terbilangRupiah(Number(kAmount.value) || 0);
+      const currentVal = Math.max(0, Number(kAmount.value) || 0);
+      const docFee = kDocShippingToggle?.checked ? Math.max(0, Number(kDocShippingFee?.value) || 0) : 0;
+      kBaseAmount = Math.max(0, currentVal - docFee);
+      if (kTerbilang) kTerbilang.value = terbilangRupiah(currentVal);
       renderKwitansiPreview();
     });
 
@@ -2996,6 +3057,7 @@ const catalogItems = PRODUCTS.map((p) => ({
     async function recordCurrentKwitansiToExcelLog(allowFilePrompt = true) {
       const rows = loadExcelLog();
       const nominal = Math.max(0, Number(kAmount?.value) || 0);
+      const docFee = kDocShippingToggle?.checked ? Math.max(0, Number(kDocShippingFee?.value) || 0) : 0;
       const kwtNo = kNo?.value.trim() || `KWT-${fInvoiceNo.value.trim() || generateInvoiceNumber(currentSeq)}`;
       const refInv = kRefInvoice?.value.trim() || fInvoiceNo.value.trim() || '-';
       const dateVal = kDate?.value || todayISO;
@@ -3017,9 +3079,9 @@ const catalogItems = PRODUCTS.map((p) => ({
         deliveryDatetime: '-',
         deliveryAddress: '-',
         itemsSummary: `[KWITANSI] ${payFor} (Terbilang: ${terbilangVal})`,
-        subtotal: nominal,
+        subtotal: Math.max(0, nominal - docFee),
         shippingFee: 0,
-        physicalInvoiceShipping: 0,
+        physicalInvoiceShipping: docFee,
         grandTotal: nominal,
         dpAmount: 0,
         balanceDue: 0,

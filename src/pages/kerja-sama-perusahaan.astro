@@ -1,0 +1,272 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import LegalitasCard from '../components/LegalitasCard.astro';
+import { WHATSAPP_NUMBER, WHATSAPP_LABEL, BUSINESS_LEGALITY, TRANSACTION_DOCUMENTS } from '../data/constants';
+import { withBase } from '../utils/paths';
+
+const title = 'Kerja Sama Perusahaan & Pengadaan Bunga B2B | Floragate Malang';
+const description =
+  'Floragate terbuka untuk kerja sama pengadaan bunga dan pemesanan pre-order jumlah besar maupun kecil bagi perusahaan, instansi, hotel, rumah sakit, perkantoran, dan organisasi di Malang dengan dukungan invoice, kuitansi, dan informasi NIB.';
+
+const waContactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'Halo Tim Floragate, kami ingin berdiskusi mengenai kerja sama pengadaan bunga untuk perusahaan/instansi kami.'
+)}`;
+const waConsultUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'Halo Floragate, saya ingin berkonsultasi mengenai kebutuhan pengadaan bunga atau pre-order untuk acara kami.'
+)}`;
+const waDiscussUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'Halo Floragate, kami tertarik mendiskusikan kerja sama pengadaan bunga untuk kebutuhan perusahaan/organisasi kami.'
+)}`;
+
+const cooperationTypes = [
+  {
+    title: 'Pengadaan Bunga Papan Perusahaan',
+    body: 'Pembuatan dan pengiriman bunga papan untuk kebutuhan ucapan resmi dari perusahaan atau instansi.',
+  },
+  {
+    title: 'Bunga Ucapan Pembukaan & Peresmian',
+    body: 'Rangkaian bunga papan dan standing flower untuk peresmian kantor cabang, grand opening, maupun peluncuran unit usaha.',
+  },
+  {
+    title: 'Bunga Duka Cita Perusahaan & Institusi',
+    body: 'Pengiriman ucapan belasungkawa atas nama manajemen, direksi, atau organisasi dengan penanganan yang tertib dan tepat waktu.',
+  },
+  {
+    title: 'Bunga Acara Resmi & Kegiatan Korporat',
+    body: 'Penyediaan bunga meja, standing flower, dan rangkaian pendukung untuk seminar, rapat pimpinan, seremonial, dan acara institusi.',
+  },
+  {
+    title: 'Kebutuhan Rangkaian Bunga Berkala',
+    body: 'Pengadaan rangkaian bunga segar secara terjadwal untuk area resepsionis, ruang rapat, hotel, maupun perkantoran.',
+  },
+  {
+    title: 'Pemesanan Pre-Order Jumlah Besar & Kecil',
+    body: 'Sangat terbuka untuk melayani pemesanan pre-order baik dalam jumlah kecil maupun jumlah banyak sesuai jadwal acara perusahaan Anda.',
+  },
+];
+
+const serviceAdvantages = [
+  {
+    title: 'Terbuka untuk Pre-Order Besar & Kecil',
+    body: 'Siap melayani kebutuhan pengadaan bunga maupun pemesanan pre-order dalam jumlah kecil hingga besar bagi perusahaan, instansi, hotel, rumah sakit, perkantoran, dan organisasi.',
+  },
+  {
+    title: 'Pemesanan & Konsultasi via WhatsApp',
+    body: 'Komunikasi langsung dengan admin melalui WhatsApp resmi Floragate untuk koordinasi detail ucapan, jadwal, dan lokasi.',
+  },
+  {
+    title: 'Rincian Harga Sesuai Kebutuhan',
+    body: 'Perhitungan biaya disampaikan secara transparan menyesuaikan spesifikasi produk, jumlah pesanan, serta area pengantaran.',
+  },
+  {
+    title: 'Dokumentasi Produk Sebelum Pengiriman',
+    body: 'Foto hasil jadi rangkaian dikirimkan terlebih dahulu untuk pengecekan tulisan dan kerapian sebelum diberangkatkan.',
+  },
+  {
+    title: 'Invoice & Kuitansi (Soft File / Fisik)',
+    body: 'Invoice dan kuitansi tersedia dalam bentuk soft file (dikirim ke email pelanggan atau WhatsApp) maupun dokumen fisik.',
+  },
+  {
+    title: 'Pengiriman di Area Layanan Floragate',
+    body: `Pengantaran langsung menjangkau ${BUSINESS_LEGALITY.serviceArea}.`,
+  },
+];
+
+const adminDocuments = [
+  {
+    num: '01',
+    title: 'Invoice / Faktur Penjualan',
+    body: TRANSACTION_DOCUMENTS[0].description,
+  },
+  {
+    num: '02',
+    title: 'Kuitansi Pembayaran',
+    body: TRANSACTION_DOCUMENTS[1].description,
+  },
+  {
+    num: '03',
+    title: 'Informasi NIB Usaha',
+    body: `Nomor Induk Berusaha (${BUSINESS_LEGALITY.nib}) tercantum pada invoice dan kuitansi sebagai identitas legalitas usaha.`,
+  },
+];
+---
+
+<Layout title={title} description={description} showTestimonials={false} showGallery={false}>
+  <!-- HERO SECTION -->
+  <section class="bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="[&_a]:text-white/78 [&_span]:text-white">
+        <Breadcrumb items={[{ label: 'Kerja Sama Perusahaan' }]} />
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 lg:gap-12 items-center">
+        <div>
+          <span class="inline-flex rounded-full border border-secondary/45 bg-white/8 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-secondary-light">
+            Layanan Bisnis &amp; Instansi (B2B)
+          </span>
+          <h1 class="mt-5 max-w-3xl font-serif text-3xl sm:text-5xl font-bold leading-tight">
+            Partner Florist untuk Setiap Kebutuhan Bisnis Anda
+          </h1>
+          <p class="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-white/82">
+            Floragate terbuka untuk kerja sama pengadaan bunga bagi perusahaan, instansi, organisasi, dan berbagai kebutuhan acara dengan proses pemesanan yang terkoordinasi dan layanan profesional.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href={waContactUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full bg-secondary px-6 py-3.5 text-sm font-bold text-primary-dark shadow-md transition-colors hover:bg-secondary-light no-underline"
+            >
+              Hubungi Tim Floragate
+            </a>
+            <a
+              href={waConsultUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/20 no-underline"
+            >
+              Konsultasikan Kebutuhan Anda
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm space-y-3">
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-secondary-light">
+            Informasi Singkat
+          </p>
+          <p class="font-serif text-xl font-bold text-white">{BUSINESS_LEGALITY.tradeName}</p>
+          <p class="text-xs leading-relaxed text-white/80">
+            Usaha Mikro terdaftar dan memiliki NIB (<span class="font-mono font-semibold text-white">{BUSINESS_LEGALITY.nib}</span>) di bidang {BUSINESS_LEGALITY.businessField.toLowerCase()}.
+          </p>
+          <div class="border-t border-white/15 pt-3 text-xs text-white/82 space-y-1">
+            <p><strong class="text-white">Area Layanan:</strong> {BUSINESS_LEGALITY.serviceArea}</p>
+            <p><strong class="text-white">WhatsApp Resmi:</strong> {WHATSAPP_LABEL}</p>
+            <p><strong class="text-white">Jam Operasional:</strong> 09.00 – 23.00 WIB</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JENIS KERJA SAMA -->
+  <section class="bg-clean-ivory/75 py-14 sm:py-18 border-b border-soft-cream/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary-dark">Jenis Kerja Sama</p>
+        <h2 class="mt-2 font-serif text-2xl sm:text-4xl font-bold text-primary-dark">
+          Kebutuhan Pengadaan Bunga untuk Perusahaan &amp; Institusi
+        </h2>
+        <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
+          Floragate siap mendukung berbagai kebutuhan rangkaian bunga untuk agenda bisnis, seremonial, hingga pengiriman ucapan resmi perusahaan.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {cooperationTypes.map((item, idx) => (
+          <article class="rounded-xl border border-soft-cream bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.04)]">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent-bg text-xs font-bold text-primary-dark border border-soft-cream">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-4 font-serif text-lg font-bold text-slate-800">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN LAYANAN -->
+  <section class="bg-white py-14 sm:py-18 border-b border-soft-cream/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary-dark">Keunggulan Layanan</p>
+        <h2 class="mt-2 font-serif text-2xl sm:text-4xl font-bold text-primary-dark">
+          Koordinasi Jelas &amp; Dokumentasi Terjaga
+        </h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {serviceAdvantages.map((adv) => (
+          <div class="rounded-xl border border-soft-cream/80 bg-clean-ivory/40 p-6">
+            <h3 class="font-serif text-lg font-bold text-primary-dark">{adv.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{adv.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMINISTRASI & DOKUMEN PERUSAHAAN -->
+  <section class="bg-clean-ivory/75 py-14 sm:py-18 border-b border-soft-cream/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary-dark">Administrasi &amp; Dokumen</p>
+        <h2 class="mt-2 font-serif text-2xl sm:text-4xl font-bold text-primary-dark">
+          Administrasi dan Dokumen Perusahaan
+        </h2>
+        <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
+          Untuk mendukung tertib administrasi pengadaan, Floragate dapat menyediakan dokumen transaksi berikut sesuai kebutuhan pesanan:
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {adminDocuments.map((doc) => (
+          <article class="rounded-xl border border-soft-cream bg-white p-6 shadow-xs">
+            <span class="text-xs font-bold tracking-widest text-secondary-dark">{doc.num}</span>
+            <h3 class="mt-2 font-serif text-lg font-bold text-slate-800">{doc.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{doc.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-8 rounded-xl border border-secondary/40 bg-white p-5 sm:p-6 text-sm leading-relaxed text-slate-700 space-y-2.5">
+        <p>
+          <strong class="text-primary-dark">Soft File via Email &amp; Pengiriman Dokumen Fisik:</strong> Pelanggan yang membutuhkan invoice atau kuitansi dalam bentuk <em>soft file</em> akan dimintai alamat email untuk pengiriman dokumen digital. Apabila menghendaki pengiriman invoice dan/atau kuitansi cetak secara fisik, biaya pengiriman dokumen tersebut ditanggung oleh pembeli di luar harga produk dan ongkir produk, serta dapat dicantumkan langsung di dalam invoice maupun kuitansi.
+        </p>
+        <p>
+          <strong class="text-primary-dark">Penggunaan Purchase Order (PO):</strong> Purchase Order (PO) dapat digunakan dan dicantumkan pada dokumen transaksi apabila diterbitkan oleh perusahaan pelanggan.
+        </p>
+        <p class="text-xs text-slate-500">
+          Catatan: Saat ini Floragate belum menyediakan surat penawaran harga terpisah (quotation), surat jalan, maupun BAST. Invoice merupakan dokumen tagihan pembayaran setelah detail pesanan dikonfirmasi, sedangkan kuitansi merupakan bukti penerimaan pembayaran setelah dana diterima dan diverifikasi. Floragate berstatus usaha mikro dengan NIB dan tidak menerbitkan Faktur Pajak.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGALITAS USAHA -->
+  <section class="bg-white py-14 sm:py-18 border-b border-soft-cream/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LegalitasCard />
+    </div>
+  </section>
+
+  <!-- CORPORATE CTA -->
+  <section class="bg-primary text-white py-14 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold">
+        Sedang Membutuhkan Partner Pengadaan Bunga?
+      </h2>
+      <p class="mt-4 text-sm sm:text-base leading-relaxed text-white/82 max-w-2xl mx-auto">
+        Diskusikan kebutuhan pengadaan bunga perusahaan Anda bersama Floragate. Kami terbuka untuk konsultasi, permintaan penawaran harga, dan kerja sama sesuai kebutuhan.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={waDiscussUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full bg-secondary px-7 py-3.5 text-sm font-bold text-primary-dark shadow-md transition-colors hover:bg-secondary-light no-underline"
+        >
+          Diskusikan Kerja Sama
+        </a>
+        <a
+          href={withBase('/katalog/')}
+          class="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/20 no-underline"
+        >
+          Lihat Katalog Produk
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

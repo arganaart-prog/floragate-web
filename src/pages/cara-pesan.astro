@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { TRANSACTION_DOCUMENTS } from '../data/constants';
+import { withBase } from '../utils/paths';
 
 // SEO Meta
 const title = "Cara Pemesanan Karangan Bunga Malang - Floragate";
@@ -144,6 +146,32 @@ Tanggal & Jam Kirim: [Contoh: 25 Juni 2026, Pukul 09:00 WIB]</div>
           className="shadow-md"
         />
       </div>
+    </div>
+
+    <!-- Transaction Documents Section -->
+    <div class="max-w-4xl mx-auto mt-12 p-6 sm:p-8 bg-white border border-soft-cream/70 rounded-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-secondary-dark">Administrasi Transaksi</p>
+          <h2 class="font-serif font-bold text-xl text-slate-800 mt-1">Dokumen Transaksi yang Tersedia</h2>
+        </div>
+        <a href={withBase('/kerja-sama-perusahaan/')} class="text-xs font-bold text-primary hover:text-primary-dark underline">
+          Info Pengadaan Perusahaan (B2B) &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {TRANSACTION_DOCUMENTS.map((doc) => (
+          <div class="rounded-lg border border-soft-cream/75 bg-clean-ivory/40 p-4">
+            <h3 class="font-serif font-bold text-base text-primary-dark">{doc.name}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">{doc.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-4 text-xs leading-relaxed text-slate-500">
+        Jika membutuhkan invoice atau kuitansi dalam bentuk <em>soft file</em>, silakan sertakan alamat <strong>email</strong> Anda saat memesan. Untuk pengiriman invoice/kuitansi cetak fisik, biaya pengiriman dokumen ditanggung oleh pembeli di luar harga produk dan ongkir produk (dan dapat dicantumkan pada rincian invoice maupun kuitansi).
+      </p>
     </div>
 
   </div>

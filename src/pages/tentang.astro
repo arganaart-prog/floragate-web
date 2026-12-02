@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import { WHATSAPP_NUMBER } from '../data/constants';
+import LegalitasCard from '../components/LegalitasCard.astro';
+import { WHATSAPP_NUMBER, BUSINESS_LEGALITY } from '../data/constants';
 import { withBase } from '../utils/paths';
 
 const title = "Tentang Floragate - Toko Bunga Malang";
@@ -157,6 +158,29 @@ const process = [
         </div>
       ))}
     </div>
+  </section>
+
+  <!-- LEGALITAS & KERJA SAMA PERUSAHAAN -->
+  <section class="max-w-[1200px] mx-auto px-6 sm:px-8 py-14 sm:py-16 border-t border-[#e2d8c8]">
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <p class="ta-label">Legalitas &amp; Kemitraan</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-primary-dark">
+          Profil Usaha &amp; Keterbukaan Kerja Sama Perusahaan
+        </h2>
+        <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
+          {BUSINESS_LEGALITY.tradeName} bergerak di bidang {BUSINESS_LEGALITY.businessField.toLowerCase()} dengan area layanan {BUSINESS_LEGALITY.serviceArea}. Selain melayani pelanggan individu, Floragate juga terbuka untuk kerja sama pengadaan bunga bagi perusahaan, instansi, hotel, rumah sakit, perkantoran, dan organisasi.
+        </p>
+      </div>
+      <a
+        href={withBase('/kerja-sama-perusahaan/')}
+        class="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-primary-dark no-underline"
+      >
+        Lihat Halaman Kerja Sama Perusahaan &rarr;
+      </a>
+    </div>
+
+    <LegalitasCard compact={true} />
   </section>
 
   <!-- PHOTOS: tanbulampot evidence -->

@@ -1,0 +1,59 @@
+---
+import { BUSINESS_LEGALITY } from '../data/constants';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const legalityRows = [
+  { label: 'Nama Dagang', value: BUSINESS_LEGALITY.tradeName },
+  { label: 'Nama Pelaku Usaha', value: BUSINESS_LEGALITY.ownerName },
+  { label: 'Nomor Induk Berusaha (NIB)', value: BUSINESS_LEGALITY.nib },
+  { label: 'Skala Usaha', value: BUSINESS_LEGALITY.scale },
+  { label: 'KBLI & Bidang Usaha', value: `${BUSINESS_LEGALITY.kbli} — ${BUSINESS_LEGALITY.businessField}` },
+  { label: 'Tingkat Risiko', value: BUSINESS_LEGALITY.riskLevel },
+  { label: 'Status NIB', value: `${BUSINESS_LEGALITY.status} (${BUSINESS_LEGALITY.issuedDate})` },
+];
+---
+
+<div class="rounded-xl border border-soft-cream bg-white p-6 sm:p-8 shadow-[0_14px_38px_rgba(15,23,42,0.045)]">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-soft-cream/80 pb-4">
+    <div>
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary-dark">
+        Identitas Administrasi Usaha
+      </p>
+      <h3 class="mt-1 font-serif text-xl sm:text-2xl font-bold text-primary-dark">
+        Legalitas Usaha
+      </h3>
+    </div>
+    <span class="inline-flex items-center rounded-md border border-soft-cream bg-clean-ivory px-3 py-1.5 text-xs font-semibold text-primary-dark">
+      Terdaftar melalui OSS
+    </span>
+  </div>
+
+  <p class="mt-4 text-sm leading-relaxed text-slate-600">
+    {BUSINESS_LEGALITY.tradeName} merupakan {BUSINESS_LEGALITY.scale.toLowerCase()} yang terdaftar dan memiliki Nomor Induk Berusaha (NIB) yang diterbitkan melalui sistem OSS.
+  </p>
+
+  <dl class:list={[
+    'mt-5 grid gap-3',
+    compact ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+  ]}>
+    {legalityRows.map((row) => (
+      <div class="rounded-lg border border-soft-cream/70 bg-clean-ivory/45 px-4 py-3">
+        <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          {row.label}
+        </dt>
+        <dd class="mt-1 text-sm font-semibold text-slate-800">
+          {row.value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+
+  <p class="mt-4 text-xs leading-relaxed text-slate-500">
+    Informasi NIB di atas dicantumkan sebagai identitas legalitas pendaftaran usaha, bukan merupakan sertifikasi kualitas produk.
+  </p>
+</div>

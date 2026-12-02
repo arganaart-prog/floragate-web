@@ -7,48 +7,40 @@ import { withBase } from '../utils/paths';
 
 const title = 'Syarat dan Ketentuan Floragate';
 const description = 'Syarat dan Ketentuan Floragate berisi aturan pemesanan, pembayaran, pengiriman, revisi, pembatalan, komplain, dan tanggung jawab pelanggan.';
-const lastUpdated = '1 Juli 2026';
+const lastUpdated = '3 Desember 2026';
 
 const terms = [
   {
-    title: 'Ruang Lingkup Layanan',
-    body: 'Floragate menyediakan layanan pemesanan karangan bunga, bunga papan, standing flower, hand bouquet, paper flower, dan bunga meja untuk wilayah Malang Raya dan sekitarnya. Setiap pesanan diproses berdasarkan detail yang dikirimkan pelanggan melalui WhatsApp resmi Floragate.',
+    title: 'Proses Pemesanan & Pre-Order',
+    body: 'Floragate melayani pemesanan karangan bunga, bunga papan, standing flower, hand bouquet, paper flower, bunga meja, dan tanaman ucapan untuk wilayah Malang dan sekitarnya, termasuk pemesanan pre-order dalam jumlah kecil maupun besar. Pesanan diproses setelah pelanggan mengirimkan detail produk, teks ucapan, nama pengirim, nama penerima, alamat tujuan, serta jadwal pengiriman melalui WhatsApp resmi Floragate.',
   },
   {
-    title: 'Konfirmasi Pesanan',
-    body: 'Pesanan dianggap masuk setelah pelanggan mengirimkan detail produk, ucapan, nama pengirim, nama penerima, alamat tujuan, tanggal, jam pengiriman, dan admin mengonfirmasi ketersediaan slot pengerjaan.',
+    title: 'Konfirmasi Harga dan Produk',
+    body: 'Harga yang tercantum pada website merupakan harga referensi awal dan dapat menyesuaikan ukuran, tingkat kerumitan desain, ketersediaan bunga segar, lokasi pengiriman, serta permintaan khusus. Pesanan dinyatakan dikonfirmasi setelah admin menyetujui spesifikasi produk dan total biaya bersama pelanggan.',
   },
   {
-    title: 'Harga dan Pembayaran',
-    body: 'Harga pada website adalah harga mulai dan dapat berubah sesuai ukuran, tingkat kerumitan desain, pilihan bunga, lokasi pengiriman, serta kebutuhan custom. Pesanan diproses setelah pembayaran awal atau DP diterima sesuai instruksi admin.',
+    title: 'Ketentuan Pembayaran & Dokumen Transaksi',
+    body: 'Pembayaran dapat dilakukan melalui rekening atau metode pembayaran resmi yang dikonfirmasi admin (baik DP maupun pelunasan). Floragate menerbitkan Invoice sebagai dokumen tagihan pembayaran setelah detail pesanan dikonfirmasi, dan menerbitkan Kuitansi sebagai bukti penerimaan pembayaran setelah dana diterima dan diverifikasi. Pelanggan yang memerlukan soft file invoice atau kuitansi akan dimintai alamat email. Untuk pelanggan perusahaan, nomor Purchase Order (PO) dapat dicantumkan apabila diterbitkan oleh perusahaan pelanggan.',
   },
   {
-    title: 'Revisi Tulisan dan Desain',
-    body: 'Revisi tulisan dapat dilakukan selama pesanan belum masuk tahap finishing. Perubahan desain besar, warna, atau ukuran setelah proses produksi berjalan dapat dikenakan biaya tambahan atau menyesuaikan ketersediaan bunga.',
+    title: 'Proses Produksi & Revisi',
+    body: 'Perangkaian dilakukan setelah pembayaran awal atau kesepakatan administrasi diterima. Revisi teks ucapan dapat dilakukan selama pesanan belum memasuki tahap penyelesaian akhir. Perubahan desain besar, warna, atau ukuran saat proses produksi sudah berjalan dapat menyesuaikan ketersediaan bahan serta selisih biaya.',
   },
   {
-    title: 'Pembatalan Pesanan',
-    body: 'Pembatalan dapat dipertimbangkan jika pesanan belum mulai dikerjakan. Jika bahan sudah dibeli, papan sudah diproses, atau florist sudah mulai merangkai, biaya yang sudah berjalan dapat dipotong dari pembayaran pelanggan.',
+    title: 'Pengiriman Produk & Dokumen Fisik',
+    body: 'Pengiriman produk dilakukan sesuai jadwal yang disepakati dengan mengirimkan dokumentasi foto hasil jadi sebelum keberangkatan serta bukti tiba di lokasi. Apabila pelanggan meminta pengiriman invoice atau kuitansi cetak secara fisik, biaya pengiriman dokumen tersebut ditanggung oleh pembeli di luar harga produk dan ongkos kirim produk, dan dapat dicantumkan pada invoice maupun kuitansi. Keterlambatan akibat cuaca, lalu lintas, atau akses lokasi di luar kendali akan diinformasikan oleh admin.',
   },
   {
-    title: 'Pengiriman',
-    body: 'Pengiriman dilakukan sesuai jadwal yang disepakati. Keterlambatan dapat terjadi karena cuaca, kepadatan lalu lintas, akses lokasi, antrean acara, atau kondisi di luar kendali Floragate. Admin akan membantu memberi pembaruan jika terjadi kendala.',
+    title: 'Pembatalan dan Perubahan Pesanan',
+    body: 'Pembatalan atau perubahan jadwal dapat dipertimbangkan apabila pesanan belum mulai diproduksi. Jika bahan bunga sudah disiapkan atau proses perangkaian telah dimulai, biaya yang sudah berjalan dapat diperhitungkan dari pembayaran yang telah masuk.',
   },
   {
-    title: 'Dokumentasi dan Bukti Pengiriman',
-    body: 'Floragate dapat mengirimkan foto hasil rangkaian sebelum pengiriman dan foto bukti ketika bunga tiba di lokasi. Foto dapat digunakan sebagai dokumentasi layanan internal atau portofolio, kecuali pelanggan meminta untuk tidak dipublikasikan.',
-  },
-  {
-    title: 'Komplain dan Penanganan',
-    body: 'Komplain terkait tulisan, kondisi bunga, atau pengiriman sebaiknya disampaikan segera setelah pesanan diterima dengan menyertakan foto dan kronologi. Admin akan mengecek situasi dan memberikan solusi yang wajar sesuai kondisi pesanan.',
-  },
-  {
-    title: 'Tanggung Jawab Pelanggan',
-    body: 'Pelanggan bertanggung jawab memastikan data penerima, alamat, nomor kontak, waktu kirim, dan isi ucapan sudah benar. Kesalahan data yang dikirim pelanggan dapat memengaruhi hasil tulisan atau proses pengiriman.',
+    title: 'Penanganan Keluhan & Tanggung Jawab Pelanggan',
+    body: 'Pelanggan bertanggung jawab memastikan kebenaran ejaan ucapan, nama penerima, alamat, nomor kontak, dan waktu pengiriman. Apabila terdapat ketidaksesuaian pada hasil rangkaian, tulisan, atau kondisi pengiriman, silakan segera sampaikan kepada admin melalui WhatsApp disertai foto dan kronologi agar dapat segera ditindaklanjuti.',
   },
   {
     title: 'Perubahan Ketentuan',
-    body: 'Floragate dapat memperbarui Syarat dan Ketentuan ini untuk menyesuaikan kebutuhan operasional. Versi terbaru akan ditampilkan pada halaman ini.',
+    body: 'Floragate dapat memperbarui Syarat dan Ketentuan ini sewaktu-waktu untuk menyesuaikan kebutuhan layanan dan operasional. Versi terbaru akan selalu ditampilkan pada halaman ini.',
   },
 ];
 ---
