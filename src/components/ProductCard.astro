@@ -3,6 +3,7 @@
 import type { Product } from '../data/products';
 import { withBase } from '../utils/paths';
 import { getProductDisplayName, isProductPopular } from '../utils/productHelpers';
+import ProductHoverImage from './ProductHoverImage.astro';
 
 interface Props {
   product: Product;
@@ -56,6 +57,7 @@ const compactAspect = aspect || (isHandBouquet ? 'aspect-[4/5]' : 'aspect-[4/4.5
           data-image-loader={!priority ? "true" : undefined}
           class={`relative z-0 block w-full h-full object-cover ${isHandBouquet ? 'object-center' : 'object-center'} transition-transform duration-700 ease-out group-hover:scale-[1.012]`}
         />
+        <ProductHoverImage product={product} sizes={imageSizes} />
 
         {isPopular && (
           <span class="absolute top-2.5 left-2.5 z-10 rounded-sm bg-secondary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-dark shadow-xs">
@@ -105,6 +107,7 @@ const compactAspect = aspect || (isHandBouquet ? 'aspect-[4/5]' : 'aspect-[4/4.5
         data-image-loader={!priority ? "true" : undefined}
         class={`relative z-0 object-cover ${isHandBouquet ? 'object-center' : 'object-top'} w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.012]`}
       />
+      <ProductHoverImage product={product} sizes={imageSizes} />
       {isPopular && (
         <div class="classic-product-badges absolute top-3 left-3 z-10 flex gap-2">
           <span class="bg-secondary text-primary-dark text-[10px] tracking-wider uppercase font-semibold px-2.5 py-1 rounded-xs shadow-xs">
@@ -157,6 +160,7 @@ const compactAspect = aspect || (isHandBouquet ? 'aspect-[4/5]' : 'aspect-[4/4.5
           data-image-loader={!priority ? "true" : undefined}
           class={`relative z-0 block h-full w-full object-cover ${isHandBouquet ? 'object-center' : 'object-top'} transition-transform duration-700 ease-out group-hover:scale-[1.012]`}
         />
+        <ProductHoverImage product={product} sizes={imageSizes} />
 
         {isHandBouquet ? (
           <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-black/15 to-transparent"></div>

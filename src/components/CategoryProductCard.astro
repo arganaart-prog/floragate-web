@@ -2,6 +2,7 @@
 import type { Product } from '../data/products';
 import { withBase } from '../utils/paths';
 import { getProductDisplayName } from '../utils/productHelpers';
+import ProductHoverImage from './ProductHoverImage.astro';
 
 interface Props {
   product: Product;
@@ -36,6 +37,7 @@ const isBungaPapan = product.categorySlug.startsWith('bunga-papan') || product.c
       data-image-loader="true"
       class="relative z-0 block h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.012]"
     />
+    <ProductHoverImage product={product} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" />
 
     <div class="absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-primary-dark/45 via-primary-dark/10 to-transparent"></div>
   </div>

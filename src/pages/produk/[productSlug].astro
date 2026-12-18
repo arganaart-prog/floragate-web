@@ -1,10 +1,9 @@
 ---
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import ProductHoverImage from '../../components/ProductHoverImage.astro';
 import { PRODUCTS } from '../../data/products';
 import { stripBase, withBase } from '../../utils/paths';
 import { getProductDisplayName } from '../../utils/productHelpers';
@@ -20,8 +19,6 @@ export async function getStaticPaths() {
 
 const { product } = Astro.props;
 const displayName = getProductDisplayName(product);
-const hoverImage = `/images/produk/${product.slug}/Product2.webp`;
-const hasHoverImage = existsSync(resolve(process.cwd(), 'public', hoverImage.slice(1)));
 
 // Filter produk terkait hanya dari kategori yang sama (kecuali produk yang sedang aktif).
 // Jika produk di kategori mencukupi, batas maksimal (12 produk) tetap berlaku.
@@ -83,7 +80,7 @@ const productSchema = {
         
         <!-- Left Column: Product Image -->
         <div class="lg:col-span-6 flex flex-col justify-start">
-          <div class={`image-load-shell relative bg-clean-ivory rounded-lg overflow-hidden border border-soft-cream/60 ${hasHoverImage ? 'group product-detail-image' : ''}`} data-image-frame>
+          <div class="image-load-shell group relative bg-clean-ivory rounded-lg overflow-hidden border border-soft-cream/60" data-image-frame>
             <span class="image-skeleton" aria-hidden="true"></span>
             <img 
               src={withBase(product.image)} 
@@ -97,19 +94,7 @@ const productSchema = {
               data-image-loader="true"
               class="relative z-0 block h-auto w-full" 
             />
-            {hasHoverImage && (
-              <img
-                src={withBase(hoverImage)}
-                alt={`Tampilan lain ${displayName}`}
-                width={product.imageWidth}
-                height={product.imageHeight}
-                loading="lazy"
-                decoding="async"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                class="product-detail-image-hover absolute inset-0 z-[1] h-full w-full object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-[1.02] group-hover:opacity-100 motion-reduce:transition-none"
-                aria-hidden="true"
-              />
-            )}
+            <ProductHoverImage product={product} sizes="(min-width: 1024px) 50vw, 100vw" />
             <div class="absolute top-4 left-4 bg-primary text-white text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-xs">
               {product.city}
             </div>
@@ -240,20 +225,4 @@ const productSchema = {
 
   </div>
 </Layout>
-
-{hasHoverImage && (
-  <style>
-    @media (hover: hover) {
-      .product-detail-image:hover .product-detail-image-hover {
-        opacity: 1;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .product-detail-image-hover {
-        transition: none;
-      }
-    }
-  </style>
-)}
 

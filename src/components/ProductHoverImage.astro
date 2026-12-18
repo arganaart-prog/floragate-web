@@ -1,0 +1,30 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { Product } from '../data/products';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  product: Product;
+  sizes: string;
+}
+
+const { product, sizes } = Astro.props;
+const productImageDirectory = product.image.slice(0, product.image.lastIndexOf('/'));
+const hoverImage = `${productImageDirectory}/Product2.webp`;
+const hasHoverImage = existsSync(resolve(process.cwd(), 'public', hoverImage.slice(1)));
+---
+
+{hasHoverImage && (
+  <img
+    src={withBase(hoverImage)}
+    alt=""
+    aria-hidden="true"
+    width={product.imageWidth}
+    height={product.imageHeight}
+    loading="lazy"
+    decoding="async"
+    sizes={sizes}
+    class="pointer-events-none absolute inset-0 z-[1] h-full w-full object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-[1.02] group-hover:opacity-100 motion-reduce:transition-none"
+  />
+)}
