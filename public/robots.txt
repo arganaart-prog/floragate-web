@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /invoice/
 
-Sitemap: https://floragate.web.id/sitemap-index.xml
+Sitemap: https://floragate.id/sitemap-index.xml
 

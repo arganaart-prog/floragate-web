@@ -295,7 +295,7 @@ Sesuaikan Tailwind classes di `kwitansi.astro`:
 ## 📞 Support
 
 Untuk pertanyaan atau bantuan:
-- **Website:** floragate.web.id
+- **Website:** floragate.id
 - **WhatsApp:** 08158842097
 - **Location:** Kab. Malang, Indonesia
 

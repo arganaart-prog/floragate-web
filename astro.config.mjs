@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://floragate.web.id',
+  site: 'https://floragate.id',
   base: '/',
   devToolbar: { enabled: false },
   build: {
