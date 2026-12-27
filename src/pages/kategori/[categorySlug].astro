@@ -214,8 +214,8 @@ const customCategorySchema = {
                 loading="eager"
                 decoding="sync"
                 fetchpriority="high"
-                width={isDukaCita ? 750 : 2344}
-                height={isDukaCita ? 422 : 1319}
+                width="2344"
+                height="1319"
               />
             </a>
 
@@ -697,9 +697,7 @@ const customCategorySchema = {
 <script>
   function initCategoryPagination() {
     const items = document.querySelectorAll('.category-product-item');
-    const nav = document.getElementById('cat-pagination-nav');
-    const info = document.getElementById('cat-pagination-info');
-    if (!items.length || !nav || !info) return;
+    if (!items.length) return;
 
     const isMobile = window.innerWidth < 640;
     const ITEMS_PER_PAGE = isMobile ? 8 : 9;
@@ -710,6 +708,10 @@ const customCategorySchema = {
     let currentPage = 1;
 
     function render() {
+      const nav = document.getElementById('cat-pagination-nav');
+      const info = document.getElementById('cat-pagination-info');
+      if (!nav || !info) return;
+
       const start = (currentPage - 1) * ITEMS_PER_PAGE;
       const end = start + ITEMS_PER_PAGE;
 

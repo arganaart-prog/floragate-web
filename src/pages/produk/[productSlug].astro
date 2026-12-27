@@ -21,10 +21,12 @@ export async function getStaticPaths() {
 const { product } = Astro.props;
 const displayName = getProductDisplayName(product);
 const productImageDirectory = product.image.slice(0, product.image.lastIndexOf('/'));
-const secondProductImage = `${productImageDirectory}/Product2.webp`;
+const secondProductImage = ['Product2.webp', 'Product2.jpeg']
+  .map(fileName => `${productImageDirectory}/${fileName}`)
+  .find(image => existsSync(resolve(process.cwd(), 'public', image.slice(1))));
 const galleryImages = [
   product.image,
-  ...(existsSync(resolve(process.cwd(), 'public', secondProductImage.slice(1))) ? [secondProductImage] : [])
+  ...(secondProductImage ? [secondProductImage] : [])
 ];
 
 // Filter produk terkait hanya dari kategori yang sama (kecuali produk yang sedang aktif).
