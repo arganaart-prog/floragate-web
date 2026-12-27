@@ -26,6 +26,7 @@ export interface Category {
   seoKeywords?: string;
   image: string;
   bannerImage?: string;
+  mobileBannerImage?: string;
 }
 
 const RAW_CATEGORIES: Category[] = [
@@ -37,7 +38,8 @@ const RAW_CATEGORIES: Category[] = [
     seoDescription: "Pesan bunga papan duka cita Malang 24 jam mulai 400 ribu. Pengerjaan 3 jam, difoto sebelum dikirim, gratis ongkir Malang Kota.",
     seoKeywords: "bunga papan duka cita malang, bunga papan duka cita malang 24 jam, karangan bunga duka cita malang, bunga papan turut berduka cita malang, toko bunga papan duka cita malang 24 jam, harga bunga papan duka cita malang, bunga papan belasungkawa malang, karangan bunga belasungkawa malang, pesan bunga papan duka cita malang, jual bunga papan duka cita malang",
     image: "/images/kategori/duka-cita.webp",
-    bannerImage: "/images/banner/kategori/spanduk-bunga-duka-cita-floragate.webp"
+    bannerImage: "/images/banner/kategori/duka%20cita/Duka%20Cita%20Desktop.webp",
+    mobileBannerImage: "/images/banner/kategori/spanduk-bunga-duka-cita-floragate-mobile.webp"
   },
   {
     slug: "bunga-papan-wedding-malang",
@@ -45,15 +47,18 @@ const RAW_CATEGORIES: Category[] = [
     description: "Karangan bunga papan pernikahan dengan susunan bunga segar dan warna cerah untuk ucapan selamat menempuh hidup baru.",
     seoTitle: "Bunga Papan Wedding Malang 24 Jam | Floragate",
     seoDescription: "Jual bunga papan wedding Malang 24 jam. Desain elegan, bunga segar, pengerjaan cepat 3 jam oleh florist profesional.",
-    image: "/images/kategori/wedding.webp"
+    image: "/images/kategori/wedding.webp",
+    bannerImage: "/images/banner/kategori/wedding/Wedding%20Desktop.webp"
   },
   {
     slug: "bunga-papan-congratulations-malang",
-    name: "Bunga Papan Congratulations",
-    description: "Bunga papan ucapan selamat untuk grand opening toko, peresmian kantor cabang, wisuda, dan serah terima jabatan.",
-    seoTitle: "Bunga Papan Congratulations Malang 24 Jam",
-    seoDescription: "Kirim bunga papan congratulations Malang 24 jam untuk grand opening, toko baru, atau ucapan selamat. Desain modern, cepat.",
-    image: "/images/kategori/congratulations.webp"
+    name: "Bunga Papan Selamat dan Sukses",
+    description: "Bunga papan selamat dan sukses (congratulations) untuk grand opening toko, peresmian kantor cabang, wisuda, dan serah terima jabatan.",
+    seoTitle: "Bunga Papan Selamat dan Sukses Malang | Congratulations",
+    seoDescription: "Pesan bunga papan selamat dan sukses di Malang untuk grand opening, toko baru, peresmian kantor, atau wisuda. Dikenal juga sebagai bunga papan congratulations.",
+    seoKeywords: "bunga papan selamat dan sukses malang, bunga papan selamat malang, bunga papan sukses malang, bunga papan congratulations malang, congratulations flower board malang, karangan bunga ucapan selamat malang, bunga papan grand opening malang, bunga papan peresmian toko, bunga papan pembukaan kantor, bunga papan toko baru, bunga papan wisuda malang, papan ucapan selamat dan sukses, florist bunga papan congratulations, pesan bunga papan selamat dan sukses, jual bunga papan congratulations malang 24 jam",
+    image: "/images/kategori/congratulations.webp",
+    bannerImage: "/images/banner/kategori/selamat%20dan%20sukses/Selamat%20dan%20sukses%20desktop.webp"
   },
   {
     slug: "standing-flower-malang",
@@ -535,13 +540,13 @@ export const PRODUCTS: Product[] = [
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
 
-  // Bunga Papan Congratulations
+  // Bunga Papan Selamat dan Sukses
   {
     id: "BP-CG-01",
     slug: "bunga-papan-congratulations-malang-001",
-    name: "Bunga Papan Congratulations Malang 001",
+    name: "Bunga Papan Selamat dan Sukses Malang 001",
     categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Congratulations",
+    categoryName: "Bunga Papan Selamat dan Sukses",
     city: "Malang",
     priceFrom: 550000,
     priceLabel: "Rp 550.000",
@@ -550,16 +555,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1272,
     description: "Bunga papan ucapan 'Selamat & Sukses' atau 'Congratulations' dengan nuansa warna kuning cerah, merah meriah, dan aksen emas (gold) yang melambangkan kemakmuran dan kesuksesan. Sangat cocok diletakkan di depan toko baru, kantor baru, atau kafe saat peresmian / grand opening di area Malang.",
     featured: true,
-    whatsappText: "Halo Floragate, saya ingin pesan karangan Bunga Papan Congratulations Malang 001 (BP-CG-01). Mohon info harga detail dan format pemesanannya.",
+    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses (Congratulations) Malang 001 (BP-CG-01). Mohon info harga detail dan format pemesanannya.",
     processingTime: "3 - 4 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "BP-CG-02",
     slug: "bunga-papan-congratulations-malang-002",
-    name: "Bunga Papan Congratulations Malang 002",
+    name: "Bunga Papan Selamat dan Sukses Malang 002",
     categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Congratulations",
+    categoryName: "Bunga Papan Selamat dan Sukses",
     city: "Malang",
     priceFrom: 1750000,
     priceLabel: "Rp 1.750.000",
@@ -568,16 +573,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1359,
     description: "Karangan bunga papan selamat grand opening dengan desain penuh energi, paduan warna jingga, merah menyala, dan biru navy yang modern. Dirangkai menggunakan spon tebal anti badai dengan hiasan bunga segar melimpah ruah di bagian mahkota atas dan kaki bawah papan bunga.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan karangan Bunga Papan Congratulations Malang 002 (BP-CG-02). Mohon info harga detail dan format pemesanannya.",
+    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses (Congratulations) Malang 002 (BP-CG-02). Mohon info harga detail dan format pemesanannya.",
     processingTime: "3 - 4 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "BP-CG-04",
     slug: "bunga-papan-congratulations-malang-003",
-    name: "Bunga Papan Congratulations Malang 003",
+    name: "Bunga Papan Selamat dan Sukses Malang 003",
     categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Congratulations",
+    categoryName: "Bunga Papan Selamat dan Sukses",
     city: "Malang",
     priceFrom: 1800000,
     priceLabel: "Rp 1.800.000",
@@ -586,16 +591,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1311,
     description: "Karangan bunga papan congratulations premium dengan tampilan megah dan rangkaian bunga melimpah untuk pembukaan usaha, pencapaian penting, atau ucapan selamat eksklusif di area Malang.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan karangan Bunga Papan Congratulations Malang 003 (BP-CG-04). Mohon info harga detail dan format pemesanannya.",
+    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses (Congratulations) Malang 003 (BP-CG-04). Mohon info harga detail dan format pemesanannya.",
     processingTime: "3 - 4 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "BP-CG-05",
     slug: "bunga-papan-congratulations-malang-004",
-    name: "Bunga Papan Congratulations Malang 004",
+    name: "Bunga Papan Selamat dan Sukses Malang 004",
     categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Congratulations",
+    categoryName: "Bunga Papan Selamat dan Sukses",
     city: "Malang",
     priceFrom: 1135000,
     priceLabel: "Rp 1.135.000",
@@ -604,16 +609,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1322,
     description: "Karangan bunga papan ucapan selamat & sukses paket 1,135 juta dengan susunan bunga segar elegan dan desain menarik untuk pembukaan usaha, grand opening, atau momen perayaan penting di area Malang.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan karangan Bunga Papan Congratulations Malang 004 (BP-CG-05). Mohon info harga detail dan format pemesanannya.",
+    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses (Congratulations) Malang 004 (BP-CG-05). Mohon info harga detail dan format pemesanannya.",
     processingTime: "3 - 4 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "BP-CG-06",
     slug: "bunga-papan-congratulations-malang-005",
-    name: "Bunga Papan Congratulations Malang 005",
+    name: "Bunga Papan Selamat dan Sukses Malang 005",
     categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Congratulations",
+    categoryName: "Bunga Papan Selamat dan Sukses",
     city: "Malang",
     priceFrom: 850000,
     priceLabel: "Rp 850.000",
@@ -622,16 +627,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1385,
     description: "Karangan bunga papan ucapan selamat & sukses paket 850 ribu dengan susunan bunga segar yang rapi dan kombinasi warna cerah untuk pembukaan usaha, grand opening, atau perayaan di Malang Raya.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan karangan Bunga Papan Congratulations Malang 005 (BP-CG-06). Mohon info harga detail dan format pemesanannya.",
+    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses (Congratulations) Malang 005 (BP-CG-06). Mohon info harga detail dan format pemesanannya.",
     processingTime: "3 - 4 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "BP-CG-07",
     slug: "bunga-papan-congratulations-malang-006",
-    name: "Bunga Papan Congratulations Malang 006",
+    name: "Bunga Papan Selamat dan Sukses Malang 006",
     categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Congratulations",
+    categoryName: "Bunga Papan Selamat dan Sukses",
     city: "Malang",
     priceFrom: 985000,
     priceLabel: "Rp 985.000",
@@ -640,16 +645,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1385,
     description: "Karangan bunga papan ucapan selamat & sukses paket 985 ribu dengan susunan bunga segar meriah dan desain menarik untuk peresmian toko, kantor baru, atau ucapan selamat di area Malang.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan karangan Bunga Papan Congratulations Malang 006 (BP-CG-07). Mohon info harga detail dan format pemesanannya.",
+    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses (Congratulations) Malang 006 (BP-CG-07). Mohon info harga detail dan format pemesanannya.",
     processingTime: "3 - 4 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "BP-CG-08",
     slug: "bunga-papan-congratulations-malang-007",
-    name: "Bunga Papan Congratulations Malang 007",
+    name: "Bunga Papan Selamat dan Sukses Malang 007",
     categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Congratulations",
+    categoryName: "Bunga Papan Selamat dan Sukses",
     city: "Malang",
     priceFrom: 1175000,
     priceLabel: "Rp 1.175.000",
@@ -658,16 +663,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1385,
     description: "Karangan bunga papan ucapan selamat & sukses paket 1,175 juta dengan desain mewah, susunan bunga melimpah, dan tampilan elegan untuk grand opening atau perayaan prestisius di area Malang.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan karangan Bunga Papan Congratulations Malang 007 (BP-CG-08). Mohon info harga detail dan format pemesanannya.",
+    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses (Congratulations) Malang 007 (BP-CG-08). Mohon info harga detail dan format pemesanannya.",
     processingTime: "3 - 4 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "BP-CG-09",
     slug: "bunga-papan-congratulations-malang-008",
-    name: "Bunga Papan Congratulations Malang 008",
+    name: "Bunga Papan Selamat dan Sukses Malang 008",
     categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Congratulations",
+    categoryName: "Bunga Papan Selamat dan Sukses",
     city: "Malang",
     priceFrom: 1300000,
     priceLabel: "Rp 1.300.000",
@@ -676,7 +681,7 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1385,
     description: "Karangan bunga papan ucapan selamat & sukses paket 1,3 juta dengan desain mewah, rangkaian bunga segar melimpah ruah, dan tampilan elegan untuk grand opening atau perayaan di Malang Raya.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan karangan Bunga Papan Congratulations Malang 008 (BP-CG-09). Mohon info harga detail dan format pemesanannya.",
+    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses (Congratulations) Malang 008 (BP-CG-09). Mohon info harga detail dan format pemesanannya.",
     processingTime: "3 - 4 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },

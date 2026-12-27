@@ -13,7 +13,7 @@ const weddingProducts = getDailyShuffledProducts(
   PRODUCTS.filter((p) => p.categorySlug === 'bunga-papan-wedding-malang'),
   'bunga-papan-wedding-malang'
 ).slice(0, 8);
-const congratulationsProducts = getDailyShuffledProducts(
+const selamatSuksesProducts = getDailyShuffledProducts(
   PRODUCTS.filter((p) => p.categorySlug === 'bunga-papan-congratulations-malang'),
   'bunga-papan-congratulations-malang'
 ).slice(0, 8);
@@ -40,8 +40,8 @@ const tabs: Tab[] = [
   },
   {
     id: 'congratulations',
-    label: 'Congratulations',
-    products: congratulationsProducts,
+    label: 'Selamat & Sukses',
+    products: selamatSuksesProducts,
     categoryHref: '/kategori/bunga-papan-congratulations-malang/',
   },
 ];

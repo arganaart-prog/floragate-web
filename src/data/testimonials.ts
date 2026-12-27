@@ -40,7 +40,7 @@ export const TESTIMONIALS: Testimonial[] = [
     id: '4',
     name: 'Dewi Lestari',
     location: 'Sukun, Malang',
-    product: 'Bunga Papan Congratulations',
+    product: 'Bunga Papan Selamat dan Sukses',
     rating: 5,
     quote: 'Order bunga papan ucapan selamat untuk rekan kantor. Tulisan jelas, rangkaian segar, dan ongkir gratis ke area Malang. Pasti order lagi ke Floragate.',
     initials: 'DL',
