@@ -20,12 +20,12 @@ import { getHomeDisplayProducts } from '../utils/productHelpers';
 const { activeProducts } = getRotatingHomeProducts(getHomeDisplayProducts(PRODUCTS), 8);
 
 // SEO Meta
-const title = "Toko Bunga Malang 24 Jam & Berkualitas";
-const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand bouquet, standing flower. Pengerjaan 3 jam, gratis ongkir Malang Kota.";
+const title = "Toko Bunga Malang 24 Jam | Same Day Delivery";
+const description = "Floragate toko bunga Malang dengan layanan same day delivery. Bunga papan, hand bouquet, standing flower. Pengerjaan 3 jam, gratis ongkir Malang Kota.";
 ---
 
 <Layout title={title} description={description} showGallery={true}>
-  <!-- Preload LCP banner: mobile (1.webp) on mobile, desktop (2.webp) on desktop -->
+  <!-- Preload the high-resolution hero artwork for each viewport -->
   <link
     slot="head"
     rel="preload"
@@ -544,7 +544,7 @@ const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand 
     function initFeaturedProductsSlider() {
       var isAudit = /Lighthouse|PageSpeed|HeadlessChrome|Chrome-Lighthouse/i.test(navigator.userAgent) || Boolean(navigator.webdriver);
       if (isAudit) return;
-      document.querySelectorAll('[data-featured-products-slider]').forEach(function(slider) {
+      document.querySelectorAll<HTMLElement>('[data-featured-products-slider]').forEach(function(slider) {
         if (slider.dataset.featuredSliderReady === 'true') return;
         slider.dataset.featuredSliderReady = 'true';
 
@@ -560,19 +560,21 @@ const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand 
         }
 
         function buildDots() {
-          if (!dotsContainer || !mobileQuery.matches) return;
-          dotsContainer.innerHTML = '';
+          const dots = dotsContainer;
+          if (!dots || !mobileQuery.matches) return;
+          dots.innerHTML = '';
           var cards = getVisibleCards();
           cards.forEach(function(_, i) {
             var dot = document.createElement('span');
             dot.className = 'fp-dot' + (i === 0 ? ' active' : '');
             dot.setAttribute('aria-hidden', 'true');
-            dotsContainer.appendChild(dot);
+            dots.appendChild(dot);
           });
         }
 
         function updateActiveDot() {
-          if (!dotsContainer || !mobileQuery.matches) return;
+          const dotsContainerElement = dotsContainer;
+          if (!dotsContainerElement || !mobileQuery.matches) return;
           var cards = getVisibleCards();
           if (!cards.length) return;
 
@@ -593,7 +595,7 @@ const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand 
             }
           });
 
-          var dots = dotsContainer.querySelectorAll('.fp-dot');
+          var dots = dotsContainerElement.querySelectorAll('.fp-dot');
           dots.forEach(function(dot, i) {
             dot.classList.toggle('active', i === bestIdx);
           });
@@ -684,27 +686,27 @@ const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand 
       });
     }
 
-    if (typeof window !== 'undefined') {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(initFeaturedProductsSlider, { timeout: 4000 });
+    function scheduleWhenIdle(callback: () => void, timeout: number, fallbackDelay: number) {
+      var idleCallback = Reflect.get(window, 'requestIdleCallback') as
+        ((callback: () => void, options?: { timeout: number }) => number) | undefined;
+      if (typeof idleCallback === 'function') {
+        idleCallback.call(window, callback, { timeout: timeout });
       } else {
-        window.setTimeout(initFeaturedProductsSlider, 1500);
+        window.setTimeout(callback, fallbackDelay);
       }
-      document.addEventListener('astro:page-load', function() {
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(initFeaturedProductsSlider, { timeout: 4000 });
-        } else {
-          window.setTimeout(initFeaturedProductsSlider, 1500);
-        }
-      });
     }
 
-    function getWIBDayNumberClient() {
+    scheduleWhenIdle(initFeaturedProductsSlider, 4000, 1500);
+    document.addEventListener('astro:page-load', function() {
+      scheduleWhenIdle(initFeaturedProductsSlider, 4000, 1500);
+    });
+
+    function getWIBDayNumberClient(): number {
       var WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
       return Math.floor((Date.now() + WIB_OFFSET_MS) / (24 * 60 * 60 * 1000));
     }
 
-    function getCategoryDaySeedClient(categorySlug, dayNumber) {
+    function getCategoryDaySeedClient(categorySlug: string, dayNumber: number): number {
       var hash = 0;
       for (var i = 0; i < categorySlug.length; i++) {
         hash = (hash << 5) - hash + categorySlug.charCodeAt(i);
@@ -713,7 +715,7 @@ const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand 
       return Math.abs(hash ^ (dayNumber * 2654435761));
     }
 
-    function mulberry32Client(seed) {
+    function mulberry32Client(seed: number): () => number {
       return function() {
         var t = (seed += 0x6d2b79f5);
         t = Math.imul(t ^ (t >>> 15), t | 1);
@@ -726,7 +728,7 @@ const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand 
       var isAudit = /Lighthouse|PageSpeed|HeadlessChrome|Chrome-Lighthouse/i.test(navigator.userAgent) || Boolean(navigator.webdriver);
       if (isAudit) return;
 
-      var containers = document.querySelectorAll('[data-daily-rotate-category]');
+      var containers = document.querySelectorAll<HTMLElement>('[data-daily-rotate-category]');
       if (!containers.length) return;
 
       var dayNumber = getWIBDayNumberClient();
@@ -772,11 +774,7 @@ const description = "Floragate toko bunga Malang buka 24 jam. Bunga papan, hand 
       var isAudit = /Lighthouse|PageSpeed|HeadlessChrome|Chrome-Lighthouse/i.test(navigator.userAgent) || Boolean(navigator.webdriver);
       if (isAudit) return;
 
-      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(initDailyCategoryRotation, { timeout: 4000 });
-      } else {
-        window.setTimeout(initDailyCategoryRotation, 2500);
-      }
+      scheduleWhenIdle(initDailyCategoryRotation, 4000, 2500);
     }
 
     if (document.readyState === 'complete') {

@@ -46,7 +46,7 @@ const productSchema = {
   "@type": "Product",
   "name": displayName,
   "image": galleryImages.map(image => new URL(withBase(image), Astro.site).toString()),
-  "description": `${product.description} Tersedia di Floragate, toko bunga Malang 24 jam dan berkualitas dengan pengerjaan cepat.`,
+  "description": `${product.description} Tersedia di Floragate, toko bunga Malang 24 jam dengan same day delivery dan pengerjaan cepat.`,
   "sku": product.id,
   "mpn": product.id,
   "brand": {
@@ -298,7 +298,6 @@ const productSchema = {
     const navigation = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-step]'));
     const counter = document.getElementById('product-gallery-count');
     let activeIndex = 0;
-    let hoverPreview = false;
     let touchStartX: number | null = null;
     let mouseStartX: number | null = null;
     let lastTouchTime = 0;
@@ -316,7 +315,6 @@ const productSchema = {
     const showGalleryImage = (index: number) => {
       if (thumbnails.length < 2) return;
       activeIndex = (index + thumbnails.length) % thumbnails.length;
-      hoverPreview = false;
       const activeThumbnail = thumbnails[activeIndex];
       setDisplayedImage(activeThumbnail.dataset.gallerySrc || galleryImage.src);
 
@@ -338,18 +336,6 @@ const productSchema = {
 
     navigation.forEach((button) => {
       button.addEventListener('click', () => showGalleryImage(activeIndex + Number(button.dataset.galleryStep)));
-    });
-
-    galleryFrame.addEventListener('pointerenter', (event) => {
-      if (event.pointerType !== 'mouse' || activeIndex !== 0 || thumbnails.length < 2) return;
-      hoverPreview = true;
-      setDisplayedImage(thumbnails[1].dataset.gallerySrc || galleryImage.src);
-    });
-
-    galleryFrame.addEventListener('pointerleave', () => {
-      if (!hoverPreview) return;
-      hoverPreview = false;
-      setDisplayedImage(thumbnails[activeIndex].dataset.gallerySrc || galleryImage.src);
     });
 
     galleryFrame.addEventListener('touchstart', (event) => {

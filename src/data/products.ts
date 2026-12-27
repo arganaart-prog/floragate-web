@@ -89,11 +89,11 @@ const RAW_CATEGORIES: Category[] = [
   },
   {
     slug: "tanbulampot-malang",
-    name: "Tanbulampot (Pohon Ucapan)",
+    name: "Tabulampot (Pohon Ucapan)",
     description: "Pohon buah dan tanaman hias hidup dalam pot dengan pita dan kartu ucapan sebagai pilihan kado yang ramah lingkungan dan terus tumbuh.",
-    seoTitle: "Bunga Ucapan Tanaman & Pohon Ucapan Tanbulampot Malang",
-    seoDescription: "Jual bunga ucapan tanaman, pohon ucapan, ucapan bibit pohon & buah, karangan bibit tanaman (tanbulampot) di Malang. Bunga ucapan tanaman hidup eksklusif, ramah lingkungan, pesan cepat.",
-    seoKeywords: "bunga ucapan tanaman, pohon ucapan, ucapan bibit pohon & buah, ucapan tanaman, karangan bibit tanaman, karangan bunga tanaman, bunga ucapan tanaman hidup, tanbulampot malang, tabulampot malang, pohon ucapan malang, kado tanaman hidup malang, hampers tanaman buah malang, standing plant ucapan malang, bibit pohon ucapan selamat",
+    seoTitle: "Bunga Ucapan Tanaman & Pohon Ucapan Tabulampot Malang",
+    seoDescription: "Jual bunga ucapan tanaman, pohon ucapan, ucapan bibit pohon & buah, karangan bibit tanaman (tabulampot) di Malang. Bunga ucapan tanaman hidup eksklusif, ramah lingkungan, pesan cepat.",
+    seoKeywords: "bunga ucapan tanaman, pohon ucapan, ucapan bibit pohon & buah, ucapan tanaman, karangan bibit tanaman, karangan bunga tanaman, bunga ucapan tanaman hidup, tabulampot malang, pohon ucapan malang, kado tanaman hidup malang, hampers tanaman buah malang, standing plant ucapan malang, bibit pohon ucapan selamat",
     image: "/images/kategori/tanbulampot.webp"
   }
 ];
@@ -1086,13 +1086,13 @@ export const PRODUCTS: Product[] = [
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
 
-  // Tanbulampot & Pohon Ucapan
+  // Tabulampot & Pohon Ucapan
   {
     id: "TBL-01",
     slug: "pohon-ucapan-tanbulampot-malang-paket-875",
-    name: "Pohon Ucapan Tanbulampot - Paket 875",
+    name: "Pohon Ucapan Tabulampot - Paket 875",
     categorySlug: "tanbulampot-malang",
-    categoryName: "Tanbulampot (Pohon Ucapan)",
+    categoryName: "Tabulampot (Pohon Ucapan)",
     city: "Malang",
     priceFrom: 875000,
     priceLabel: "Rp 875.000",
@@ -1101,16 +1101,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1402,
     description: "Bunga ucapan tanaman hidup paket 875 ribu berupa pohon ucapan bibit buah dalam pot cantik berhias pita perayaan dan kartu ucapan kustom. Alternatif karangan bibit tanaman yang ramah lingkungan, indah, dan tahan lama untuk ucapan selamat & sukses di Malang Raya.",
     featured: true,
-    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tanbulampot - Paket 875 (TBL-01). Mohon info ketersediaan dan format pemesanannya.",
-    processingTime: "1 - 2 Hari",
+    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tabulampot - Paket 875 (TBL-01). Mohon info ketersediaan dan format pemesanannya.",
+    processingTime: "5 - 15 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "TBL-02",
     slug: "pohon-ucapan-tanbulampot-malang-paket-1250-berbuah",
-    name: "Pohon Ucapan Tanbulampot Berbuah - Paket 1250",
+    name: "Pohon Ucapan Tabulampot Berbuah - Paket 1250",
     categorySlug: "tanbulampot-malang",
-    categoryName: "Tanbulampot (Pohon Ucapan)",
+    categoryName: "Tabulampot (Pohon Ucapan)",
     city: "Malang",
     priceFrom: 1250000,
     priceLabel: "Rp 1.250.000",
@@ -1119,16 +1119,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1402,
     description: "Pohon ucapan tanaman hidup paket 1,25 juta dengan pohon buah yang sudah berbuah lebat dalam pot eksklusif lengkap dengan pita satin mewah dan standing greeting card. Hadiah karangan bibit tanaman istimewa yang melambangkan kemakmuran dan kesuksesan untuk peresmian kantor, grand opening, atau momen prestisius di Malang.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tanbulampot Berbuah - Paket 1250 (TBL-02). Mohon info ketersediaan dan format pemesanannya.",
-    processingTime: "1 - 2 Hari",
+    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tabulampot Berbuah - Paket 1250 (TBL-02). Mohon info ketersediaan dan format pemesanannya.",
+    processingTime: "5 - 15 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "TBL-03",
     slug: "pohon-ucapan-tanbulampot-malang-paket-835",
-    name: "Pohon Ucapan Tanbulampot - Paket 835",
+    name: "Pohon Ucapan Tabulampot - Paket 835",
     categorySlug: "tanbulampot-malang",
-    categoryName: "Tanbulampot (Pohon Ucapan)",
+    categoryName: "Tabulampot (Pohon Ucapan)",
     city: "Malang",
     priceFrom: 835000,
     priceLabel: "Rp 835.000",
@@ -1137,16 +1137,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1402,
     description: "Bunga ucapan tanaman hidup paket 835 ribu berupa pohon ucapan bibit buah dalam pot cantik berhias pita perayaan dan kartu ucapan kustom. Alternatif karangan bibit tanaman yang ramah lingkungan, indah, dan tahan lama untuk ucapan selamat & sukses di Malang.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tanbulampot - Paket 835 (TBL-03). Mohon info ketersediaan dan format pemesanannya.",
-    processingTime: "1 - 2 Hari",
+    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tabulampot - Paket 835 (TBL-03). Mohon info ketersediaan dan format pemesanannya.",
+    processingTime: "5 - 15 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "TBL-04",
     slug: "pohon-ucapan-tanbulampot-malang-paket-845",
-    name: "Pohon Ucapan Tanbulampot - Paket 845",
+    name: "Pohon Ucapan Tabulampot - Paket 845",
     categorySlug: "tanbulampot-malang",
-    categoryName: "Tanbulampot (Pohon Ucapan)",
+    categoryName: "Tabulampot (Pohon Ucapan)",
     city: "Malang",
     priceFrom: 845000,
     priceLabel: "Rp 845.000",
@@ -1155,16 +1155,16 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1402,
     description: "Bunga ucapan tanaman hidup paket 845 ribu berupa pohon ucapan bibit buah dalam pot eksklusif berhias pita satin perayaan dan greeting card kustom. Karangan bibit tanaman ramah lingkungan dan elegan untuk peresmian kantor atau kado spesial di Malang.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tanbulampot - Paket 845 (TBL-04). Mohon info ketersediaan dan format pemesanannya.",
-    processingTime: "1 - 2 Hari",
+    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tabulampot - Paket 845 (TBL-04). Mohon info ketersediaan dan format pemesanannya.",
+    processingTime: "5 - 15 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
     id: "TBL-05",
     slug: "pohon-ucapan-tanbulampot-malang-paket-1165",
-    name: "Pohon Ucapan Tanbulampot - Paket 1165",
+    name: "Pohon Ucapan Tabulampot - Paket 1165",
     categorySlug: "tanbulampot-malang",
-    categoryName: "Tanbulampot (Pohon Ucapan)",
+    categoryName: "Tabulampot (Pohon Ucapan)",
     city: "Malang",
     priceFrom: 1165000,
     priceLabel: "Rp 1.165.000",
@@ -1173,8 +1173,8 @@ export const PRODUCTS: Product[] = [
     imageHeight: 1448,
     description: "Pohon ucapan tanaman hidup premium paket 1,165 juta dengan bibit tanaman buah kualitas tinggi dalam pot eksklusif lengkap dengan pita perayaan dan kartu ucapan kustom. Pilihan karangan bunga tanaman hidup mewah dan tahan lama untuk acara prestisius di Malang.",
     featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tanbulampot - Paket 1165 (TBL-05). Mohon info ketersediaan dan format pemesanannya.",
-    processingTime: "1 - 2 Hari",
+    whatsappText: "Halo Floragate, saya ingin pesan Pohon Ucapan Tabulampot - Paket 1165 (TBL-05). Mohon info ketersediaan dan format pemesanannya.",
+    processingTime: "5 - 15 Jam",
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   }
 ];

@@ -131,7 +131,7 @@
 }
 @media (max-width: 767px) {
   /* Mobile browsers can reserve the intrinsic size inside sliders; keep cards measured from real content. */
-  .product-card-shell,
+  .product-card-shell:not([data-priority="true"]),
   .product-item-wrapper,
   .category-product-card,
   .bunga-papan-card {

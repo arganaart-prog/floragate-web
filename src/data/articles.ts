@@ -152,7 +152,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'artikel-4',
     slug: 'keunggulan-tanbulampot-kado-hidup-modern',
-    title: 'Keunggulan Tanbulampot sebagai Kado Hidup Modern & Pohon Ucapan di Malang',
+    title: 'Keunggulan Tabulampot sebagai Kado Hidup Modern & Pohon Ucapan di Malang',
     excerpt: 'Alternatif karangan bunga kekinian yang ramah lingkungan, dapat dipanen buahnya, dan menjadi kenang-kenangan abadi.',
     category: 'Tren Florist',
     categoryColor: '#55654B',
@@ -162,12 +162,12 @@ export const ARTICLES: Article[] = [
     author: 'Dian Saputra',
     authorRole: 'Spesialis Tanaman & Lanskap',
     content: {
-      lead: 'Bosan dengan karangan bunga konvensional yang layu setelah 3 hari? Di Malang, hadir tren baru kado ucapan berupa Tanbulampot (Tanaman Buah dalam Pot) berhias pita dan kartu ucapan akrilik eksklusif dari Floragate.',
+      lead: 'Bosan dengan karangan bunga konvensional yang layu setelah 3 hari? Di Malang, hadir tren baru kado ucapan berupa Tabulampot (Tanaman Buah dalam Pot) berhias pita dan kartu ucapan akrilik eksklusif dari Floragate.',
       sections: [
         {
           heading: '1. Kado Hidup yang Tahan Bertahun-tahun',
           body: [
-            'Berbeda dengan bunga potong yang hanya bertahan hitungan hari, tanbulampot adalah hadiah hidup yang akan terus tumbuh subur dan dirawat oleh penerima.',
+            'Berbeda dengan bunga potong yang hanya bertahan hitungan hari, tabulampot adalah hadiah hidup yang akan terus tumbuh subur dan dirawat oleh penerima.',
             'Setiap kali menyiram dan melihat pohon tumbuh, penerima akan selalu teringat pada ketulusan Anda yang mengirimkannya.'
           ],
           tip: 'Pilihan tanaman favorit di Floragate meliputi Jeruk Nagami, Jeruk Chokun, Jambu Kristal, dan Sawo Manila yang rajin berbuah di dataran Malang.'
@@ -187,9 +187,9 @@ export const ARTICLES: Article[] = [
           ]
         }
       ],
-      conclusion: 'Jadikan momen ucapan Anda berbeda dan lebih bermakna dengan mengirimkan pohon ucapan tanbulampot dari Floragate Malang.'
+      conclusion: 'Jadikan momen ucapan Anda berbeda dan lebih bermakna dengan mengirimkan pohon ucapan tabulampot dari Floragate Malang.'
     },
-    tags: ['Tanbulampot', 'Pohon Ucapan', 'Kado Ramah Lingkungan', 'Florist Malang']
+    tags: ['Tabulampot', 'Pohon Ucapan', 'Kado Ramah Lingkungan', 'Florist Malang']
   },
   {
     id: 'artikel-5',
