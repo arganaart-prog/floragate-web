@@ -847,24 +847,6 @@ export const PRODUCTS: Product[] = [
     serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
   },
   {
-    id: "BP-CG-13",
-    slug: "bunga-papan-congratulations-malang-012",
-    name: "Bunga Papan Selamat dan Sukses Malang 012",
-    categorySlug: "bunga-papan-congratulations-malang",
-    categoryName: "Bunga Papan Selamat dan Sukses",
-    city: "Malang",
-    priceFrom: 1700000,
-    priceLabel: "Rp 1.700.000",
-    image: "/images/produk/bunga-papan/congratulations/bunga papan jumbo premium 1 juta 700/Product1.webp",
-    imageWidth: 2000,
-    imageHeight: 2000,
-    description: "Bunga papan selamat dan sukses jumbo premium dengan tampilan megah untuk grand opening, peresmian usaha, dan ucapan selamat istimewa.",
-    featured: false,
-    whatsappText: "Halo Floragate, saya ingin pesan Bunga Papan Selamat dan Sukses Malang 012 (BP-CG-13). Mohon info harga detail dan format pemesanannya.",
-    processingTime: "4 - 5 Jam",
-    serviceArea: ["Kota Malang", "Kabupaten Malang", "Kota Batu"]
-  },
-  {
     id: "BP-CG-14",
     slug: "bunga-papan-congratulations-malang-013",
     name: "Bunga Papan Selamat dan Sukses Malang 013",
